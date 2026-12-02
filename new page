@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matrícula · Preparatório Enfermagem</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#0F2E2B;--card:#163F3B;--line:#2F5A55;--txt:#F5F1E8;--sub:#A8C6BF;--amb:#F4B740;--ok:#3DDC97;--err:#FF8A73}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);
+ background:radial-gradient(120% 70% at 50% -10%,#1E5A53 0%,rgba(15,46,43,0) 60%),var(--bg);
+ min-height:100vh;display:flex;justify-content:center;padding:28px 18px 32px;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;font-size:30px;letter-spacing:.3px}
+.brand span{display:block;color:var(--amb)}
+.chip{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+ color:var(--sub);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.card{background:var(--card);border:1px solid rgba(168,198,191,.12);border-radius:24px;padding:24px 22px;
+ box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.aula{display:flex;align-items:center;gap:14px}
+.dia{flex-shrink:0;width:62px;height:66px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif}
+.dia b{font-size:30px;line-height:1;font-weight:800;color:var(--amb)}
+.dia small{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);font-weight:700}
+.aula h1{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px;line-height:1.05;text-transform:uppercase}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:600;color:var(--sub)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 1.8s infinite}
+.dot.off{background:#7E9A95;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.sep{height:1px;background:var(--line);margin:20px 0}
+label{display:block;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--sub);margin:0 0 8px}
+.campo{position:relative;margin-bottom:14px}
+.campo svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.7}
+input{width:100%;font:500 18px Inter,sans-serif;color:var(--txt);background:var(--bg);border:1.5px solid var(--line);
+ border-radius:14px;padding:16px 16px 16px 48px;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#6F8E89}
+input:focus{border-color:var(--amb);box-shadow:0 0 0 4px rgba(244,183,64,.18)}
+input.semicone{padding-left:16px;text-transform:uppercase;letter-spacing:3px;text-align:center}
+.dica{font-size:12.5px;color:#86A39E;margin:-4px 0 4px;line-height:1.4}
+button{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;
+ font:700 17px Inter,sans-serif;color:#0F2E2B;background:var(--amb);border:0;border-radius:14px;padding:17px;
+ cursor:pointer;transition:transform .08s,filter .15s;box-shadow:0 8px 20px rgba(244,183,64,.25)}
+button:hover{filter:brightness(1.05)}button:active{transform:scale(.98)}
+button:disabled{opacity:.75;cursor:default}
+.spin{width:18px;height:18px;border:2.5px solid rgba(15,46,43,.3);border-top-color:#0F2E2B;border-radius:50%;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.alerta{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,138,115,.12);
+ border:1px solid rgba(255,138,115,.35);color:#FFC2B5;font-size:14px;line-height:1.4}
+.alerta.on{display:block}
+.res{text-align:center;padding-top:6px}
+.selo{width:92px;height:92px;margin:4px auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.selo.ok{background:rgba(61,220,151,.14);box-shadow:inset 0 0 0 2px rgba(61,220,151,.5)}
+.selo.feito{background:rgba(244,183,64,.14);box-shadow:inset 0 0 0 2px rgba(244,183,64,.5)}
+.selo.neutro{background:rgba(168,198,191,.1);box-shadow:inset 0 0 0 2px rgba(168,198,191,.35)}
+.selo path{stroke-dasharray:60;stroke-dashoffset:60;animation:traco .55s .15s ease-out forwards}
+@keyframes traco{to{stroke-dashoffset:0}}
+.res h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;text-transform:uppercase;line-height:1}
+.res .nome{margin-top:8px;font-size:19px;font-weight:700;color:var(--amb)}
+.res p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}
+.recibo{margin-top:20px;background:var(--bg);border:1px dashed var(--line);border-radius:16px;padding:6px 16px;text-align:left}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(47,90,85,.6);font-size:14px}
+.linha:last-child{border-bottom:0}.linha span{color:var(--sub)}.linha b{font-weight:600;text-align:right}
+.rodape{text-align:center;font-size:12px;color:#6F8E89;line-height:1.5}
+.entra{animation:entra .35s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.preco{text-align:center}.preco span{display:block;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.3px}
+.preco b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;line-height:1.05;color:var(--amb)}
+.preco small{font-size:13px;color:var(--sub)}
+.preco small{display:block}.preco small strong{color:var(--txt);font-weight:600}
+.obr{color:#FF8A73;font-weight:700}
+.obrig{margin:0 0 12px;font-size:12px;color:#86A39E}
+.campo.invalido input{border-color:#FF8A73;box-shadow:0 0 0 4px rgba(255,138,115,.15)}
+.opcoes.invalido .opc{border-color:#FF8A73}
+.preco small{display:block}
+.preco small.pix{display:block;font-weight:600;color:var(--ok);font-size:15px;margin-top:4px}
+.preco small.pix strong{color:#fff;font-weight:800;font-size:17px}
+.preco small.pix s{color:#86A39E;font-weight:500}
+.modalidade{display:table;margin:0 auto 14px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;
+ letter-spacing:.6px;text-transform:uppercase;color:#0F2E2B;background:var(--ok)}
+.modalidade.grav{background:var(--amb)}
+.preco b em{font-style:normal;font-size:28px;font-weight:700;color:#fff;margin-right:2px}
+.preco small.juros{margin:8px auto 0;max-width:300px;font-size:12.5px;color:#C9D9D5;line-height:1.45;
+ background:rgba(244,183,64,.08);border:1px solid rgba(244,183,64,.25);border-radius:10px;padding:8px 10px}
+.preco small.juros b{display:inline;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:700;color:var(--amb)}
+.selos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.selo-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;
+ border:1px solid var(--line);border-radius:12px;background:rgba(15,46,43,.55)}
+.selo-item svg{width:22px;height:22px}
+.selo-item span{font-size:11.5px;font-weight:700;color:var(--txt);line-height:1.2}
+.selo-item small{font-size:10.5px;color:#86A39E;line-height:1.25}
+.preco s.de{display:block;margin-top:6px;font-size:16px;color:#86A39E}
+input.semicone2{padding-left:16px}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opc{margin:0;padding:14px 10px;font:600 15px Inter,sans-serif;color:var(--txt);background:var(--bg);border:1.5px solid var(--line);
+ border-radius:14px;box-shadow:none}
+.opc.on{border-color:var(--amb);background:rgba(244,183,64,.12);color:var(--amb)}
+a.btn{display:flex;align-items:center;justify-content:center;margin-top:18px;font:700 17px Inter,sans-serif;color:#0F2E2B;
+ background:var(--amb);border-radius:14px;padding:17px;text-decoration:none;box-shadow:0 8px 20px rgba(244,183,64,.25)}
+.faixa{margin:-6px 0 16px;text-align:center;font:700 12px Inter,sans-serif;letter-spacing:1.5px;color:#0F2E2B;
+ background:#A8C6BF;border-radius:999px;padding:6px 10px}
+a.link{display:inline-block;margin-top:14px;font-size:14px;color:var(--sub)}
+.res .mini{font-size:12.5px;color:#86A39E}
+.carregando{display:flex;justify-content:center;margin:8px 0 14px}.carregando .spin{width:34px;height:34px;border-width:3px;border-color:rgba(245,241,232,.18);border-top-color:#F4B740}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Preparatório<span>Enfermagem</span></div>
+    <div class="chip">Anchieta · 2026</div>
+  </header>
+  <main class="card entra" id="app" aria-live="polite"></main>
+  <p class="rodape">Pagamento processado pela InfinitePay, com Pix ou cartão.<br>Curso preparatório independente, sem vínculo com a Prefeitura de Anchieta ou com a banca.</p>
+</div>
+<script>
+/* ====== ÚNICA LINHA PARA CONFERIR: o link do app do Apps Script (termina em /exec) ====== */
+var APP = "https://script.google.com/macros/s/AKfycbxgiasctq3Oh_xgySZvMTWe5_PsK639J1LW0L-Saj3h3viDIr4I2dctkKlDgc1qiE6q/exec";
+/* ======================================================================================== */
+var Q = new URLSearchParams(location.search);
+var D = {aberto:false};
+function api(params){
+  var url = APP + "?" + new URLSearchParams(params).toString();
+  return fetch(url, {method:"GET", redirect:"follow", cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  });
+}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var cargo = "";
+var SELOS='<div class="selos" aria-label="Compra segura">'+
+  '<div class="selo-item"><svg viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Compra segura</span><small>Conexão criptografada</small></div>'+
+  '<div class="selo-item"><svg viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Pagamento protegido</span><small>Processado pela InfinitePay</small></div>'+
+  '<div class="selo-item"><svg viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Dados protegidos</span><small>Não guardamos dados do cartão</small></div>'+
+'</div>';
+function telaForm(erro, v, campo){
+  v = v || {};
+  var inv=function(c){return campo===c?' invalido':'';};
+  if(!D.aberto){
+    return '<div class="res"><div class="selo neutro"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#A8C6BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"/></svg></div>'+
+      '<h2>Matrículas fechadas</h2><p>No momento, as matrículas estão fechadas. Fique de olho no grupo do WhatsApp para saber quando abrem!</p></div>';
+  }
+  return (D.teste?'<div class="faixa">MODO TESTE · nenhum pagamento real</div>':'')+
+    '<div class="modalidade'+(D.modo==="gravado"?' grav':'')+'">'+esc(D.modoChip)+'</div>'+
+    (D.cupomInvalido?'<div class="alerta on" style="margin:0 0 14px">Este cupom não é válido ou já esgotou. Valor normal abaixo.</div>':'')+
+    '<div class="preco"><span>'+(D.cupom?'Preço especial · cupom '+esc(D.cupom):'Investimento')+'</span>'+
+    (D.parcela
+      ? '<b><em>12x de</em> '+esc(D.parcela)+'</b>'+
+        '<small class="pix">ou '+(D.de?'<s>'+esc(D.de)+'</s> ':'')+'<strong>'+esc(D.valor)+'</strong> no Pix ou no dinheiro</small>'+
+        '<small class="juros"><b>Cartão de crédito:</b> parcelado em até 12x <b>com juros</b> da operadora. O valor final aparece na tela de pagamento, antes de você confirmar.</small>'
+      : (D.de?'<s class="de">'+esc(D.de)+'</s>':'')+'<b>'+esc(D.valor)+'</b><small class="pix">no Pix ou no dinheiro</small>')+
+    '</div>'+
+    '<div class="sep"></div>'+
+    '<p class="obrig"><span class="obr">*</span> Preenchimento obrigatório</p>'+
+    '<label for="nome">Nome completo <span class="obr">*</span></label>'+
+    '<div class="campo'+inv("nome")+'"><input id="nome" class="semicone2" required aria-required="true" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria Souza Lima" value="'+esc(v.nome||"")+'"></div>'+
+    '<label>Cargo <span class="obr">*</span></label>'+
+    '<div class="opcoes'+inv("cargo")+'" role="radiogroup" aria-required="true"><button type="button" class="opc'+(cargo==="Enfermeiro"?" on":"")+'" data-c="Enfermeiro">Enfermeiro</button>'+
+    '<button type="button" class="opc'+(cargo==="Técnico"?" on":"")+'" data-c="Técnico">Técnico de Enfermagem</button></div>'+
+    '<label for="fone" style="margin-top:16px">WhatsApp com DDD <span class="obr">*</span></label>'+
+    '<div class="campo'+inv("fone")+'"><input id="fone" class="semicone2" required aria-required="true" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" value="'+esc(v.fone||"")+'"></div>'+
+    '<label for="gmail" style="margin-top:16px">Gmail para acessar as aulas gravadas <span class="obr">*</span></label>'+
+    '<p class="dica" style="margin:0 0 8px">Use o e-mail da conta Google que você usa no YouTube. As aulas gravadas serão liberadas só para ele.</p>'+
+    '<div class="campo'+inv("gmail")+'"><input id="gmail" type="email" class="semicone2" required aria-required="true" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="seunome@gmail.com" value="'+esc(v.gmail||"")+'"></div>'+
+    '<button id="btn" type="button"><span>Continuar para o pagamento</span></button>'+
+    '<div class="alerta'+(erro?" on":"")+'" role="alert">'+esc(erro||"")+'</div>'+SELOS;
+}
+function telaPagar(r){
+  return '<div class="res"><h2>Quase lá!</h2><p>Abrindo o pagamento seguro da InfinitePay... Se não abrir em alguns segundos, toque no botão.</p>'+
+    '<a class="btn" href="'+esc(r.url)+'">Ir para o pagamento</a>'+
+        '<p class="mini"><b>Pix:</b> '+esc(r.valor)+' à vista. <b>Cartão:</b> o valor com taxa e juros da operadora aparece na tela de pagamento, antes de você confirmar.</p>'+
+    '<p class="mini">Depois do pagamento, você recebe a confirmação da matrícula.</p></div>'+SELOS;
+}
+function render(html){
+  var app=document.getElementById("app");
+  app.classList.remove("entra"); void app.offsetWidth; app.classList.add("entra");
+  app.innerHTML=html;
+  [].forEach.call(document.querySelectorAll(".opc"),function(b){b.onclick=function(){
+    cargo=b.getAttribute("data-c");
+    [].forEach.call(document.querySelectorAll(".opc"),function(x){x.classList.toggle("on",x===b);});
+  };});
+  var btn=document.getElementById("btn"); if(btn) btn.onclick=enviar;
+}
+function enviar(){
+  var btn=document.getElementById("btn"); if(!btn||btn.disabled)return;
+  var v={nome:document.getElementById("nome").value, fone:document.getElementById("fone").value, gmail:document.getElementById("gmail").value.replace(/\s+/g,"").toLowerCase()};
+  if(v.nome.trim().split(/\s+/).filter(function(p){return p.length>1;}).length<2){render(telaForm("Preencha o nome completo (nome e sobrenome).",v,"nome"));return;}
+  if(!cargo){render(telaForm("Escolha o seu cargo: Enfermeiro ou Técnico de Enfermagem.",v,"cargo"));return;}
+  var dig=v.fone.replace(/\D/g,""); if(dig.indexOf("55")===0&&dig.length>=12)dig=dig.slice(2);
+  if(dig.length<10||dig.length>11){render(telaForm("Preencha o WhatsApp com DDD. Ex.: (27) 99999-9999.",v,"fone"));return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.gmail)){render(telaForm("Preencha o Gmail que você usa no YouTube. Ex.: seunome@gmail.com.",v,"gmail"));return;}
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span><span>Preparando o pagamento...</span>';
+  api({api:"pedido",nome:v.nome,cargo:cargo,fone:v.fone,cupom:D.cupom||"",gmail:v.gmail,modo:D.modo||""})
+    .then(function(r){
+      if(r.erro){render(telaForm(r.erro,v));return;}
+      render(telaPagar(r));
+      window.location.href = r.url; /* vai direto para a InfinitePay */
+    })
+    .catch(function(){render(telaForm("Não foi possível continuar agora. Verifique a internet e tente de novo.",v));});
+}
+function carregar(){
+  render('<div class="res"><div class="carregando"><span class="spin"></span></div><p>Carregando as informações da matrícula...</p></div>');
+  api({api:"dados",modo:Q.get("modo")||"",cupom:Q.get("cupom")||""})
+    .then(function(d){D=d;render(telaForm());})
+    .catch(function(){render('<div class="res"><h2>Não foi possível carregar</h2><p>Verifique a internet e tente de novo.</p><button class="btn" onclick="carregar()">Tentar de novo</button></div>');});
+}
+carregar();
+</script>
+</body>
+</html>
