@@ -1,60 +1,33 @@
 /* =====================================================================
    DADOS EDITÁVEIS: troque aqui e a página toda se atualiza.
-   Tudo que estiver entre [COLCHETES] precisa ser preenchido antes de publicar.
    ===================================================================== */
 const CONFIG = {
-  /* Link do grupo do WhatsApp: todos os botões levam para ele, menos o da seção do valor. */
-  linkGrupo: 'https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2',
-  linkMatricula: 'https://script.google.com/macros/s/AKfycbxgiasctq3Oh_xgySZvMTWe5_PsK639J1LW0L-Saj3h3viDIr4I2dctkKlDgc1qiE6q/exec?pagina=matricula', // só o botão da seção do valor
-  aulas: 6,
-  horasPorAula: 5,
-  formasPagamento: 'Pix ou dinheiro, à vista, ou cartão de crédito em até 12x (com juros).',
-  preco: 494.90,            // à vista, no Pix ou no dinheiro
-  parcelas: 12,
-  valorParcela: 49.49,      // no cartão de crédito, com juros
-  aVista: 'À vista, no Pix ou em dinheiro',
-  parcelamento: 'Ou no cartão de crédito em até 12x (com juros)',
-  fimLote: '2026-12-06T23:59:59-03:00', // fim do 1º lote: depois disso os avisos do lote somem (confira o preço!)
-  local: 'O local ainda será definido',
-  horarios: 'os horários serão combinados no grupo da turma',
-  inicioAulas: 'As aulas serão iniciadas em dezembro', // troque pela data exata quando for definida
+  preco: 36.99, // mesmo valor para os dois cadernos
+
+  /* Links de pagamento de cada caderno (Hotmart, Kiwify, Mercado Pago, link do Pix etc.).
+     Enquanto estiverem vazios, os botões de compra levam para o grupo do WhatsApp (linkReserva). */
+  linkCompraEnfermeiro: '',
+  linkCompraTecnico: '',
+  linkReserva: 'https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2',
+
+  formasPagamento: 'Pagamento único · material em PDF',
+  entrega: 'Depois da confirmação do pagamento, você recebe o caderno em PDF e o cronograma de estudos.',
   fimInscricoes: '2026-12-14T23:59:59-03:00', // depois disso o aviso de inscrições abertas some sozinho
-  prova: '2027-02-28T08:00:00-03:00', // prazo real do contador (horário de Brasília)
-  vagasTurma: null           // número REAL de vagas na sala, ex.: 30. Deixe null se não houver.
+  prova: '2027-02-28T08:00:00-03:00' // prazo real do contador (horário de Brasília)
 };
 
 /* ===================================================================== */
 
 document.documentElement.classList.add('js');
 
-/* Link do grupo em todos os botões (data-cta), menos o da seção do valor, que leva à matrícula. */
-const linkGrupo = CONFIG.linkGrupo;
-document.querySelectorAll('[data-cta]').forEach((a) => { a.href = a.dataset.cta === 'preco' ? CONFIG.linkMatricula : linkGrupo; });
-
-const vagas = Number.isInteger(CONFIG.vagasTurma) && CONFIG.vagasTurma > 0 ? CONFIG.vagasTurma : null;
-const [precoInteiro, precoCentavos] = CONFIG.preco.toFixed(2).split('.');
 const brl = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const [parcelaInteiro, parcelaCentavos] = CONFIG.valorParcela.toFixed(2).split('.');
-const totalCartao = brl(Math.round(CONFIG.parcelas * CONFIG.valorParcela * 100) / 100);
+const [precoInteiro, precoCentavos] = CONFIG.preco.toFixed(2).split('.');
 const textos = {
-  parcelasVezes: `${CONFIG.parcelas}x de`,
-  parcelaInteiro,
-  parcelaCentavos: ',' + parcelaCentavos,
-  parcelamentoCurto: `${CONFIG.parcelas}x de R$\u00a0${brl(CONFIG.valorParcela)}`,
-  totalCartao: `No cartão de crédito, total de R$\u00a0${totalCartao} (com juros)`,
-  totalCurto: `total de R$\u00a0${totalCartao}, com juros`,
-  preco: `R$ ${precoInteiro},${precoCentavos}`,
+  preco: `R$ ${brl(CONFIG.preco)}`,
   precoInteiro,
   precoCentavos: ',' + precoCentavos,
-  aVista: CONFIG.aVista,
-  parcelamento: CONFIG.parcelamento,
-  fimLote: new Date(CONFIG.fimLote).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
   formasPagamento: CONFIG.formasPagamento,
-  local: CONFIG.local,
-  horarios: CONFIG.horarios,
-  inicio: CONFIG.inicioAulas,
-  vagasCurto: vagas ? `${vagas} vagas na turma` : 'Vagas limitadas à capacidade da sala',
-  vagasLongo: vagas ? `${vagas} vagas na turma` : 'Vagas limitadas à capacidade da sala'
+  entrega: CONFIG.entrega
 };
 document.querySelectorAll('[data-texto]').forEach((el) => {
   const v = textos[el.dataset.texto];
@@ -64,10 +37,33 @@ document.querySelectorAll('[data-texto]').forEach((el) => {
 /* Aviso de inscrições do concurso: some depois do último dia. */
 if (Date.now() > new Date(CONFIG.fimInscricoes).getTime()) document.getElementById('avisoInscricoes')?.remove();
 
-/* Avisos do 1º lote: somem depois do último dia. */
-if (Date.now() > new Date(CONFIG.fimLote).getTime()) document.querySelectorAll('[data-lote]').forEach((el) => el.remove());
-
 document.getElementById('ano').textContent = new Date().getFullYear();
+
+/* ===== Compra: antes de ir para o pagamento, o aviso aparece de novo ===== */
+const PRODUTOS = {
+  enfermeiro: { nome: 'Caderno do Enfermeiro', link: CONFIG.linkCompraEnfermeiro },
+  tecnico: { nome: 'Caderno do Técnico de Enfermagem', link: CONFIG.linkCompraTecnico }
+};
+const dialogo = document.getElementById('dialogoCompra');
+const continuar = document.getElementById('dialogoContinuar');
+document.querySelectorAll('[data-comprar]').forEach((botao) => {
+  const p = PRODUTOS[botao.dataset.comprar];
+  const destino = p.link || CONFIG.linkReserva;
+  botao.href = destino;
+  botao.target = '_blank';
+  botao.rel = 'noopener';
+  botao.addEventListener('click', (e) => {
+    if (!dialogo || typeof dialogo.showModal !== 'function') return; // navegador antigo: segue direto
+    e.preventDefault();
+    document.getElementById('dialogoProduto').textContent = `${p.nome} · ${textos.preco}`;
+    continuar.href = destino;
+    continuar.dataset.produto = botao.dataset.comprar;
+    dialogo.showModal();
+  });
+});
+continuar?.addEventListener('click', () => dialogo.close());
+/* Clicar fora da caixa também fecha. */
+dialogo?.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
 
 /* ===== Contador até a prova (prazo real, nunca reinicia) ===== */
 const prazo = new Date(CONFIG.prova).getTime();
@@ -154,23 +150,25 @@ if (reduzir || !('IntersectionObserver' in window)) {
   revelaveis.forEach((el) => obs.observe(el));
 }
 
-/* ===== Barra fixa no celular: aparece depois do hero, some na chamada final ===== */
+/* ===== Barra fixa no celular: aparece depois do hero, some na escolha do caderno e na chamada final ===== */
 const barra = document.getElementById('barraCelular');
 const barraBotao = barra.querySelector('a');
 let heroVisivel = true;
+let cadernosVisivel = false;
 let finalVisivel = false;
 function atualizarBarra() {
-  const mostrar = !heroVisivel && !finalVisivel;
+  const mostrar = !heroVisivel && !cadernosVisivel && !finalVisivel;
   barra.classList.toggle('visivel', mostrar);
   barra.setAttribute('aria-hidden', String(!mostrar));
   barraBotao.tabIndex = mostrar ? 0 : -1;
 }
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; atualizarBarra(); }).observe(document.getElementById('topo'));
+  new IntersectionObserver(([e]) => { cadernosVisivel = e.isIntersecting; atualizarBarra(); }).observe(document.getElementById('cadernos'));
   new IntersectionObserver(([e]) => { finalVisivel = e.isIntersecting; atualizarBarra(); }).observe(document.getElementById('final'));
 }
 
-/* ===== Quiz: uma pergunta por vez, feedback na hora, funciona só com teclado ===== */
+/* ===== Quiz: uma pergunta por vez, comentário na hora, funciona só com teclado ===== */
 const PERGUNTAS = [
   {
     texto: 'Qual lei regulamenta o exercício profissional da enfermagem?',
@@ -179,16 +177,16 @@ const PERGUNTAS = [
     explicacao: 'A Lei 8.080 é a Lei Orgânica da Saúde; a 7.498/86 trata do exercício da enfermagem.'
   },
   {
-    texto: 'No concurso de Anchieta, quantos pontos valem as 10 questões de Conhecimentos Específicos?',
-    opcoes: ['10', '20', '35', '50'],
+    texto: 'Na escala de Braden, quanto MENOR a pontuação, o que acontece com o risco de lesão por pressão?',
+    opcoes: ['Diminui', 'Não muda', 'Aumenta', 'Depende só da idade'],
     certa: 2,
-    explicacao: 'Cada questão específica tem peso 3,5. São 35 dos 100 pontos da prova.'
+    explicacao: 'A Braden vai de 6 a 23 pontos: quanto menor a soma, maior o risco de lesão por pressão.'
   },
   {
-    texto: 'Qual lei trata da participação da comunidade na gestão do SUS?',
-    opcoes: ['Lei 7.498/1986', 'Lei 8.080/1990', 'Lei 8.142/1990', 'Decreto 7.508/2011'],
+    texto: 'Qual é a primeira meta internacional de segurança do paciente?',
+    opcoes: ['Higiene das mãos', 'Cirurgia segura', 'Identificar corretamente o paciente', 'Prevenir quedas'],
     certa: 2,
-    explicacao: 'A Lei 8.142/90 trata da participação da comunidade e das transferências de recursos.'
+    explicacao: 'A meta 1 é identificar o paciente corretamente; higiene das mãos é a meta 5.'
   }
 ];
 const quiz = document.getElementById('quizCaixa');
@@ -236,18 +234,18 @@ function proxima() {
     quiz.querySelector('.quiz-pergunta').focus();
     return;
   }
-  /* Frase e botão mudam conforme o número de acertos. */
+  /* Frase muda conforme o número de acertos. */
   const RESULTADOS = {
-    3: { frase: 'Mandou bem! Agora imagine isso em todas as disciplinas da prova.', botao: 'Quero chegar na prova sabendo tudo isso' },
-    2: { frase: 'Quase lá! Faltou uma, e na prova cada questão específica vale 3,5 pontos. É nesse detalhe que a vaga é decidida, e é ele que a gente treina em sala.', botao: 'Quero garantir os pontos que faltam' },
-    outros: { frase: 'Questões assim fazem diferença na classificação. É exatamente isso que a gente treina em sala.', botao: 'Quero chegar na prova sabendo tudo isso' }
+    3: 'Mandou bem! Agora imagine treinar assim em 200 questões, com o comentário de cada uma.',
+    2: 'Quase lá! Faltou uma, e na prova cada questão específica vale 3,5 pontos. É nesse detalhe que a vaga é decidida.',
+    outros: 'Questões assim fazem diferença na classificação. Com o gabarito comentado, você entende cada uma.'
   };
-  const r = RESULTADOS[acertos] || RESULTADOS.outros;
+  const frase = RESULTADOS[acertos] || RESULTADOS.outros;
   quiz.innerHTML = `
     <div class="quiz-resultado">
       <p class="quiz-pergunta" tabindex="-1">Você acertou ${acertos} de ${PERGUNTAS.length}.</p>
-      <p>${r.frase}</p>
-      <a class="botao botao-grande" data-cta="quiz" href="${linkGrupo}" target="_blank" rel="noopener">${r.botao}</a>
+      <p>${frase}</p>
+      <a class="botao botao-grande" href="#cadernos">Quero treinar com 200 questões comentadas</a>
     </div>`;
   quiz.querySelector('.quiz-pergunta').focus();
 }
