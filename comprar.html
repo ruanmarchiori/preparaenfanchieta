@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprar caderno · 200 Questões Comentadas de Enfermagem</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="200 questões inéditas com gabarito comentado para Enfermeiro e Técnico de Enfermagem – Concurso Saúde Anchieta/ES.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1F3A;--card:#12305A;--line:#24467A;--txt:#FFFFFF;--sub:#A9BEDD;--amb:#FFD23F;--cta:#22C55E;--ok:#22C55E;--err:#FF5A4E}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);
+ background:radial-gradient(120% 70% at 50% -10%,#1B3F73 0%,rgba(11,31,58,0) 60%),var(--bg);
+ min-height:100vh;display:flex;justify-content:center;padding:28px 18px 32px;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;font-size:30px;letter-spacing:.3px}
+.brand span{display:block;color:var(--amb)}
+.chip{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;
+ color:var(--sub);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.card{background:var(--card);border:1px solid rgba(168,198,191,.12);border-radius:24px;padding:24px 22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+h1{margin:0 0 10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:1.02;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--amb)}
+.lead{margin:0 0 16px;color:var(--sub);font-size:15px;line-height:1.5}
+ul.itens{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.itens li{display:flex;gap:10px;font-size:14.5px;line-height:1.4}
+ul.itens li:before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:1px;border-radius:50%;
+ background:rgba(61,220,151,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233DDC97' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.sep{height:1px;background:var(--line);margin:20px 0}
+label{display:block;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--sub);margin:0 0 8px}
+.opcoes{display:grid;gap:10px;margin-bottom:16px}
+.opc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;color:var(--txt);
+ background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:600 16px Inter,sans-serif;
+ transition:border-color .15s,box-shadow .15s;box-shadow:none;margin:0}
+.opc .box{flex-shrink:0;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.opc.on{border-color:var(--amb);box-shadow:0 0 0 4px rgba(244,183,64,.15)}
+.opc.on .box{background:var(--amb);border-color:var(--amb)}
+.opc.on .box:after{content:"";width:10px;height:6px;border:2.6px solid #0B1F3A;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opc .pr{margin-left:auto;font-weight:700;color:var(--amb)}
+.opc[disabled]{opacity:.55;cursor:default}
+.opc[disabled] .pr{color:var(--sub);font-weight:600;font-size:13px}
+.campo{margin-bottom:14px}
+input{width:100%;font:500 17px Inter,sans-serif;color:var(--txt);background:var(--bg);border:1.5px solid var(--line);
+ border-radius:14px;padding:15px 16px;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#6F86A8}
+input:focus{border-color:var(--amb);box-shadow:0 0 0 4px rgba(244,183,64,.18)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 2px}
+.total span{color:var(--sub);font-size:14px}
+.total b{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;color:var(--amb)}
+.mini{font-size:12.5px;color:#8FA6C6;line-height:1.45;margin:4px 0 0}
+.btn,button.go{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+ font:800 17px Inter,sans-serif;color:#06210F;background:var(--cta);border:0;border-radius:14px;padding:17px;
+ cursor:pointer;transition:transform .08s,filter .15s;box-shadow:0 8px 20px rgba(34,197,94,.28)}
+.btn:hover,button.go:hover{filter:brightness(1.05)}.btn:active,button.go:active{transform:scale(.98)}
+button.go:disabled{opacity:.75;cursor:default}
+.btn.sec{background:transparent;color:var(--txt);border:1.5px solid var(--line);box-shadow:none}
+.spin{width:18px;height:18px;border:2.5px solid rgba(6,33,15,.3);border-top-color:#06210F;border-radius:50%;animation:gira .7s linear infinite}
+.spin.claro{border-color:rgba(245,241,232,.25);border-top-color:var(--amb);width:34px;height:34px;border-width:3.5px;margin:6px auto 16px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.alerta{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,138,115,.12);
+ border:1px solid rgba(255,138,115,.35);color:#FFC2B5;font-size:14px;line-height:1.4}
+.alerta.on{display:block}
+.res{text-align:center;padding-top:4px}
+.res h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase;margin:0 0 8px}
+.res p{color:var(--sub);line-height:1.5;margin:0 0 6px}
+.res .email{color:var(--txt);font-weight:700}
+.selo{width:88px;height:88px;margin:4px auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.selo.ok{background:rgba(61,220,151,.14);box-shadow:inset 0 0 0 2px rgba(61,220,151,.5)}
+.selo.esp{background:rgba(244,183,64,.14);box-shadow:inset 0 0 0 2px rgba(244,183,64,.5)}
+.rodape{text-align:center;font-size:12px;color:#8FA6C6;line-height:1.5;margin:0}
+.entra{animation:entra .35s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" style="color:inherit;text-decoration:none">200 Questões<span>Comentadas</span></a>
+    <a class="chip" href="./" style="text-decoration:none">← Voltar</a>
+  </header>
+  <main class="card entra" id="app" aria-live="polite"><div class="res"><div class="spin claro"></div><p>Carregando...</p></div></main>
+  <p class="rodape">Pagamento processado pela InfinitePay (Pix ou cartão).<br>Material independente, sem vínculo com a Prefeitura de Anchieta ou com a banca IDCAP.<br>As questões são inéditas, no estilo da banca: não são as questões da sua prova e não garantimos aprovação.<br><a href="politica-de-privacidade.html" style="color:inherit">Política de privacidade</a></p>
+</div>
+<script>
+/* ====== ÚNICA LINHA PARA CONFERIR: o link do app do Apps Script de VENDAS (termina em /exec) ====== */
+var APP = "COLE_AQUI_O_LINK_DO_APP_DE_VENDAS/exec";
+
+var RESERVA = "https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2"; /* grupo para quem quer o caderno que ainda não saiu */
+var INFO = null, escolha = {}, v = {};
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function chamar(params){
+  var url = APP + "?" + new URLSearchParams(params).toString();
+  return fetch(url,{method:"GET",redirect:"follow",cache:"no-store"}).then(function(r){return r.json();});
+}
+function render(html){
+  var app=document.getElementById("app");
+  app.classList.remove("entra"); void app.offsetWidth; app.classList.add("entra");
+  app.innerHTML=html;
+}
+function totalTexto(){
+  var n=Object.keys(escolha).filter(function(k){return escolha[k];}).length;
+  var c=(INFO.preco||0)*n;
+  return "R$ "+(c/100).toFixed(2).replace(".",",");
+}
+function telaVenda(erro){
+  if(!INFO.aberto){
+    return '<div class="res"><h2>Vendas em breve</h2><p>Os cadernos ainda não estão disponíveis. Volte daqui a pouco!</p></div>';
+  }
+  var ops = INFO.produtos.map(function(p){
+    return '<button type="button" class="opc'+(escolha[p.cod]?" on":"")+'" data-c="'+p.cod+'"'+(p.disponivel?"":" disabled")+'>'+
+      '<span class="box"></span><span>'+esc(p.nome)+'</span><span class="pr">'+(p.disponivel?esc(INFO.precoTexto):"Em breve")+'</span></button>';
+  }).join("");
+  return '<h1>200 questões <em>inéditas</em> com gabarito comentado</h1>'+
+    '<p class="lead">Treine para o Concurso Saúde Anchieta/ES (Edital 003/2026, banca IDCAP) com questões no estilo da banca.</p>'+
+    '<ul class="itens">'+
+      '<li>Mesma proporção de matérias e pontos da prova</li>'+
+      '<li>Gabarito comentado: por que a certa é certa e por que as outras estão erradas</li>'+
+      '<li>Português, Matemática, Adm. Pública, SUS, Anchieta, Gerais e Específicas do cargo</li>'+
+      '<li>PDF enviado para o seu e-mail logo após o pagamento</li>'+
+      '<li><span><b>Brinde:</b> cronograma de estudos até a prova</span></li>'+
+    '</ul>'+
+    '<div class="sep"></div>'+
+    '<label>Escolha o seu caderno</label><div class="opcoes">'+ops+'</div>'+
+    '<label for="nome">Nome completo</label>'+
+    '<div class="campo"><input id="nome" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria Souza Lima" value="'+esc(v.nome||"")+'"></div>'+
+    '<label for="email">E-mail (o PDF chega aqui)</label>'+
+    '<div class="campo"><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="seuemail@gmail.com" value="'+esc(v.email||"")+'"></div>'+
+    '<label for="fone">WhatsApp</label>'+
+    '<div class="campo"><input id="fone" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" value="'+esc(v.fone||"")+'"></div>'+
+    '<div class="total"><span>Total</span><b id="tot">'+totalTexto()+'</b></div>'+
+    '<p class="mini">Pix ou cartão de crédito. No cartão parcelado, os juros da operadora são cobrados à parte.</p>'+
+    '<button id="btn" type="button" class="go"><span>Ir para o pagamento</span></button>'+
+    '<div class="alerta'+(erro?" on":"")+'" role="alert">'+esc(erro||"")+'</div>';
+}
+function ligar(){
+  [].forEach.call(document.querySelectorAll(".opc"),function(b){b.onclick=function(){
+    if(b.disabled)return; var c=b.getAttribute("data-c"); escolha[c]=!escolha[c];
+    b.classList.toggle("on",!!escolha[c]); document.getElementById("tot").textContent=totalTexto();
+  };});
+  var btn=document.getElementById("btn"); if(btn) btn.onclick=enviar;
+}
+function mostrarVenda(erro){ render(telaVenda(erro)); ligar(); }
+function enviar(){
+  var btn=document.getElementById("btn"); if(!btn||btn.disabled)return;
+  v={nome:document.getElementById("nome").value,email:document.getElementById("email").value,fone:document.getElementById("fone").value};
+  var cods=Object.keys(escolha).filter(function(k){return escolha[k];});
+  if(!cods.length){mostrarVenda("Escolha pelo menos um caderno.");return;}
+  if(v.nome.trim().split(/\s+/).filter(function(p){return p.length>1;}).length<2){mostrarVenda("Digite seu nome completo (nome e sobrenome).");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())){mostrarVenda("Digite um e-mail válido. É nele que você vai receber o PDF.");return;}
+  if(v.fone.replace(/\D/g,"").length<10){mostrarVenda("Digite o WhatsApp com DDD.");return;}
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span><span>Preparando o pagamento...</span>';
+  chamar({acao:"pedido",nome:v.nome,email:v.email,whats:v.fone,cadernos:cods.join(",")})
+    .then(function(r){
+      if(r.erro){mostrarVenda(r.erro);return;}
+      render('<div class="res"><div class="spin claro"></div><h2>Abrindo o pagamento</h2><p>Total: '+esc(r.valor)+'</p>'+
+        '<a class="btn" href="'+esc(r.url)+'">Se não abrir sozinho, toque aqui</a></div>');
+      window.location.href=r.url;
+    })
+    .catch(function(){mostrarVenda("Não foi possível continuar agora. Verifique a internet e tente de novo.");});
+}
+function botaoWhats(txt){
+  if(!INFO||!INFO.whats)return "";
+  return '<a class="btn sec" href="https://wa.me/'+INFO.whats+'?text='+encodeURIComponent(txt)+'">Falar no WhatsApp</a>';
+}
+/* Volta do pagamento: a InfinitePay devolve com order_nsu, transaction_nsu e slug na URL */
+function confirmar(q, tentativa){
+  chamar({acao:"confirmar",order_nsu:q.get("order_nsu"),transaction_nsu:q.get("transaction_nsu"),
+          slug:q.get("slug"),receipt_url:q.get("receipt_url")||"",capture_method:q.get("capture_method")||""})
+  .then(function(r){
+    if(r.pago){
+      var ola=r.nome?("Obrigado, "+esc(r.nome)+"!"):"Obrigado!";
+      render('<div class="res"><div class="selo ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3DDC97" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>'+
+        '<h2>Pagamento aprovado!</h2><p>'+ola+'</p>'+
+        (r.enviado?'<p>Enviamos o seu caderno em PDF para <span class="email">'+esc(r.email)+'</span>. Confira também a caixa de spam e a aba Promoções.</p>'
+                  :'<p>Seu pagamento foi confirmado. O envio do PDF está sendo processado e chega no seu e-mail em breve.</p>')+
+        botaoWhats("Olá! Comprei o Caderno de Questões e preciso de ajuda.")+
+        (q.get("receipt_url")?'<p class="mini" style="margin-top:12px"><a style="color:var(--sub)" href="'+esc(q.get("receipt_url"))+'">Ver comprovante</a></p>':"")+'</div>');
+    } else if(tentativa<6){
+      setTimeout(function(){confirmar(q,tentativa+1);},4000);
+    } else {
+      render('<div class="res"><div class="selo esp"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F4B740" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>'+
+        '<h2>Pagamento em análise</h2><p>Ainda não recebemos a confirmação da operadora. Assim que ela chegar, o PDF vai automaticamente para o seu e-mail.</p>'+
+        '<a class="btn" href="'+esc(location.href)+'">Verificar de novo</a>'+botaoWhats("Olá! Paguei o Caderno de Questões e ainda não recebi.")+'</div>');
+    }
+  })
+  .catch(function(){ if(tentativa<6){setTimeout(function(){confirmar(q,tentativa+1);},4000);} });
+}
+(function iniciar(){
+  var q=new URLSearchParams(location.search);
+  chamar({acao:"info"}).then(function(i){
+    INFO=i;
+    if(q.get("transaction_nsu")&&q.get("order_nsu")){
+      render('<div class="res"><div class="spin claro"></div><h2>Confirmando pagamento</h2><p>Só um instante...</p></div>');
+      confirmar(q,0);
+    } else {
+      var pedido=(q.get("caderno")||"").toUpperCase();
+      var alvo=INFO.produtos.filter(function(p){return p.cod===pedido;})[0];
+      if(alvo && !alvo.disponivel){
+        render('<div class="res"><h2>Em breve</h2><p>O caderno de '+esc(alvo.nome)+' está na fase final de revisão. Entre no grupo do WhatsApp para ser avisado(a) assim que sair.</p>'+
+          '<a class="btn" href="'+RESERVA+'" target="_blank" rel="noopener">Entrar no grupo</a><a class="btn sec" href="./">Voltar</a></div>');
+        return;
+      }
+      INFO.produtos.forEach(function(p){ if(p.disponivel && (p.cod===pedido || INFO.produtos.filter(function(x){return x.disponivel;}).length===1)) escolha[p.cod]=true; });
+      mostrarVenda();
+    }
+  }).catch(function(){
+    render('<div class="res"><h2>Ops!</h2><p>Não foi possível carregar a página. Verifique a internet e tente de novo.</p><a class="btn" href="'+esc(location.pathname)+'">Tentar de novo</a></div>');
+  });
+})();
+</script>
+</body>
+</html>

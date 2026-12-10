@@ -4,14 +4,15 @@
 const CONFIG = {
   preco: 36.99, // mesmo valor para os dois cadernos
 
-  /* Links de pagamento de cada caderno (Hotmart, Kiwify, Mercado Pago, link do Pix etc.).
-     Enquanto estiverem vazios, os botões de compra levam para o grupo do WhatsApp (linkReserva). */
-  linkCompraEnfermeiro: '',
+  /* Página de compra de cada caderno (checkout automático: InfinitePay + PDF por e-mail).
+     Enquanto o link estiver vazio, o botão leva para o grupo do WhatsApp (linkReserva).
+     Quando o caderno do Técnico ficar pronto, troque '' por 'comprar.html?caderno=TEC'. */
+  linkCompraEnfermeiro: 'comprar.html?caderno=ENF',
   linkCompraTecnico: '',
   linkReserva: 'https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2',
 
-  formasPagamento: 'Pagamento único · material em PDF',
-  entrega: 'Depois da confirmação do pagamento, você recebe o caderno em PDF e o cronograma de estudos.',
+  formasPagamento: 'Pagamento único · Pix ou cartão · PDF no seu e-mail',
+  entrega: 'Logo depois da confirmação do pagamento, o caderno em PDF e o cronograma de estudos chegam no e-mail que você informar na compra.',
   fimInscricoes: '2026-12-14T23:59:59-03:00', // depois disso o aviso de inscrições abertas some sozinho
   prova: '2027-02-28T08:00:00-03:00' // prazo real do contador (horário de Brasília)
 };
@@ -49,14 +50,15 @@ const continuar = document.getElementById('dialogoContinuar');
 document.querySelectorAll('[data-comprar]').forEach((botao) => {
   const p = PRODUTOS[botao.dataset.comprar];
   const destino = p.link || CONFIG.linkReserva;
+  const externo = /^https?:/.test(destino); // a página de compra abre na mesma aba; o WhatsApp abre em outra
   botao.href = destino;
-  botao.target = '_blank';
-  botao.rel = 'noopener';
+  if (externo) { botao.target = '_blank'; botao.rel = 'noopener'; } else { botao.removeAttribute('target'); }
   botao.addEventListener('click', (e) => {
     if (!dialogo || typeof dialogo.showModal !== 'function') return; // navegador antigo: segue direto
     e.preventDefault();
     document.getElementById('dialogoProduto').textContent = `${p.nome} · ${textos.preco}`;
     continuar.href = destino;
+    if (externo) { continuar.target = '_blank'; continuar.rel = 'noopener'; } else { continuar.removeAttribute('target'); }
     continuar.dataset.produto = botao.dataset.comprar;
     dialogo.showModal();
   });
