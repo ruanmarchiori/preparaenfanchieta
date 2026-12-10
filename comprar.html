@@ -85,8 +85,8 @@ button.go:disabled{opacity:.75;cursor:default}
   <p class="rodape">Pagamento processado pela InfinitePay (Pix ou cartão).<br>Material independente, sem vínculo com a Prefeitura de Anchieta ou com a banca IDCAP.<br>As questões são inéditas, no estilo da banca: não são as questões da sua prova e não garantimos aprovação.<br><a href="politica-de-privacidade.html" style="color:inherit">Política de privacidade</a></p>
 </div>
 <script>
-/* ====== ÚNICA LINHA PARA CONFERIR: o link do app do Apps Script de VENDAS (termina em /exec) ====== */
-var APP = "COLE_AQUI_O_LINK_DO_APP_DE_VENDAS/exec";
+/* ====== Link do app do Apps Script (o mesmo da planilha do curso, agora com o código dos cadernos) ====== */
+var APP = "https://script.google.com/macros/s/AKfycbxgiasctq3Oh_xgySZvMTWe5_PsK639J1LW0L-Saj3h3viDIr4I2dctkKlDgc1qiE6q/exec";
 
 var RESERVA = "https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2"; /* grupo para quem quer o caderno que ainda não saiu */
 var INFO = null, escolha = {}, v = {};
@@ -190,6 +190,11 @@ function confirmar(q, tentativa){
 }
 (function iniciar(){
   var q=new URLSearchParams(location.search);
+  if(APP.indexOf("COLE_AQUI")>=0){ /* link do app ainda não configurado: não quebra a página */
+    render('<div class="res"><h2>Vendas em breve</h2><p>A compra on-line abre nos próximos dias. Entre no grupo do WhatsApp para ser avisado(a).</p>'+
+      '<a class="btn" href="'+RESERVA+'" target="_blank" rel="noopener">Entrar no grupo</a><a class="btn sec" href="./">Voltar</a></div>');
+    return;
+  }
   chamar({acao:"info"}).then(function(i){
     INFO=i;
     if(q.get("transaction_nsu")&&q.get("order_nsu")){
@@ -207,7 +212,8 @@ function confirmar(q, tentativa){
       mostrarVenda();
     }
   }).catch(function(){
-    render('<div class="res"><h2>Ops!</h2><p>Não foi possível carregar a página. Verifique a internet e tente de novo.</p><a class="btn" href="'+esc(location.pathname)+'">Tentar de novo</a></div>');
+    render('<div class="res"><h2>Ops!</h2><p>Não foi possível abrir a compra agora. Tente de novo em alguns minutos ou entre no grupo do WhatsApp para comprar com a gente.</p>'+
+      '<a class="btn" href="'+esc(location.pathname+location.search)+'">Tentar de novo</a><a class="btn sec" href="'+RESERVA+'" target="_blank" rel="noopener">Entrar no grupo</a></div>');
   });
 })();
 </script>
