@@ -514,6 +514,19 @@ h2.centro { text-align: center; }
 .produto-preco { color: var(--escuro); font-size: clamp(3.6rem, 16vw, 4.6rem); margin-top: auto; }
 .produto-pagamento { color: var(--texto-claro-2); font-size: .9rem; margin: 6px 0 16px; }
 .produto .botao { width: 100%; }
+.produto-combo { grid-column: 1 / -1; position: relative; border-color: var(--ambar); background: linear-gradient(160deg, #FFFBEA 0%, #fff 55%); box-shadow: 0 22px 50px -24px rgba(255, 170, 0, .55); }
+.produto-combo[hidden] { display: none; }
+.produto-combo:hover { border-color: var(--ambar); }
+.combo-selo { position: absolute; top: -14px; left: 20px; background: var(--ambar); color: var(--escuro); font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 99px; box-shadow: 0 6px 16px -6px rgba(255, 170, 0, .8); }
+.combo-argumento { margin: -6px 0 14px; color: var(--texto-claro-2); line-height: 1.45; }
+.combo-de { margin: 0 0 4px; color: var(--texto-claro-2); font-weight: 600; }
+.combo-de s { color: #8C9AB0; }
+.combo-economia { display: inline-block; margin: 8px 0 16px; padding: 6px 12px; border-radius: 99px; background: #E3F6E8; color: var(--verde-claro); font-weight: 800; }
+.produto-combo .produto-preco { margin-top: 0; }
+@media (min-width: 900px) {
+  .produto-combo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .combo-compra { text-align: center; padding-left: 28px; border-left: 2px dashed #F1D98A; }
+}
 
 /* Aviso importante (antes de comprar) */
 .aviso-importante { margin-top: 22px; background: rgba(255, 210, 63, .08); border: 1.5px solid rgba(255, 210, 63, .55); border-radius: 18px; padding: 18px 18px 18px 20px; }
