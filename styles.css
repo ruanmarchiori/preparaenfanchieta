@@ -496,6 +496,9 @@ h2.centro { text-align: center; }
 .topicos { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .topicos li { position: relative; padding-left: 22px; color: #24344F; font-size: .97rem; line-height: 1.4; }
 .topicos li::before { content: ''; position: absolute; left: 2px; top: .45em; width: 9px; height: 9px; border-radius: 3px; background: var(--cta); }
+.topicos-cargo { margin: 18px 0 0; font-weight: 800; font-size: 1rem; color: var(--escuro); }
+.topicos-cargo span { font-weight: 500; font-size: .85rem; color: #5A6B86; }
+.topicos-cargo + .topicos { margin-top: 8px; }
 
 /* Escolha do caderno */
 .produtos { display: grid; gap: 16px; margin-top: 8px; }
