@@ -5,10 +5,10 @@ const CONFIG = {
   preco: 36.99, // mesmo valor para os dois cadernos
 
   /* Página de compra de cada caderno (checkout automático: InfinitePay + PDF por e-mail).
-     Enquanto o link estiver vazio, o botão leva para o grupo do WhatsApp (linkReserva).
-     Quando o caderno do Técnico ficar pronto, troque '' por 'comprar.html?caderno=TEC'. */
+     Quem libera a venda de cada caderno é a planilha (aba Config, "ID do PDF"): sem o PDF lá,
+     a página de compra mostra "Em breve" e o link do grupo do WhatsApp. */
   linkCompraEnfermeiro: 'comprar.html?caderno=ENF',
-  linkCompraTecnico: '',
+  linkCompraTecnico: 'comprar.html?caderno=TEC',
   linkReserva: 'https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2',
 
   formasPagamento: 'Pagamento único · Pix ou cartão · PDF no seu e-mail',
