@@ -9,6 +9,11 @@ const CONFIG = {
      a página de compra mostra "Em breve" e o link do grupo do WhatsApp. */
   linkCompraEnfermeiro: 'comprar.html?caderno=ENF',
   linkCompraTecnico: 'comprar.html?caderno=TEC',
+  linkCompraCombo: 'comprar.html?caderno=ENF,TEC', // promoção dos 2 cadernos
+
+  /* App da planilha de vendas: diz se a promoção dos 2 cadernos está ativa e qual o preço.
+     A promoção só aparece quando os DOIS cadernos estiverem à venda na planilha. */
+  app: 'https://script.google.com/macros/s/AKfycbxgiasctq3Oh_xgySZvMTWe5_PsK639J1LW0L-Saj3h3viDIr4I2dctkKlDgc1qiE6q/exec',
   linkReserva: 'https://chat.whatsapp.com/J3gs56NgzSqK2GQkw09Z9s?s=cl&p=i&mlu=4&ilr=4&iam=2',
 
   formasPagamento: 'Pagamento único · Pix ou cartão · PDF no seu e-mail',
@@ -43,7 +48,8 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 /* ===== Compra: antes de ir para o pagamento, o aviso aparece de novo ===== */
 const PRODUTOS = {
   enfermeiro: { nome: 'Caderno do Enfermeiro', link: CONFIG.linkCompraEnfermeiro },
-  tecnico: { nome: 'Caderno do Técnico de Enfermagem', link: CONFIG.linkCompraTecnico }
+  tecnico: { nome: 'Caderno do Técnico de Enfermagem', link: CONFIG.linkCompraTecnico },
+  combo: { nome: 'Combo Enfermeiro + Técnico', link: CONFIG.linkCompraCombo, preco: '' }
 };
 const dialogo = document.getElementById('dialogoCompra');
 const continuar = document.getElementById('dialogoContinuar');
@@ -56,7 +62,7 @@ document.querySelectorAll('[data-comprar]').forEach((botao) => {
   botao.addEventListener('click', (e) => {
     if (!dialogo || typeof dialogo.showModal !== 'function') return; // navegador antigo: segue direto
     e.preventDefault();
-    document.getElementById('dialogoProduto').textContent = `${p.nome} · ${textos.preco}`;
+    document.getElementById('dialogoProduto').textContent = `${p.nome} · ${p.preco || textos.preco}`;
     continuar.href = destino;
     if (externo) { continuar.target = '_blank'; continuar.rel = 'noopener'; } else { continuar.removeAttribute('target'); }
     continuar.dataset.produto = botao.dataset.comprar;
@@ -64,6 +70,20 @@ document.querySelectorAll('[data-comprar]').forEach((botao) => {
   });
 });
 continuar?.addEventListener('click', () => dialogo.close());
+
+/* ===== Promoção dos 2 cadernos: aparece sozinha quando os dois estão à venda ===== */
+fetch(`${CONFIG.app}?acao=info`, { cache: 'no-store' })
+  .then((r) => r.json())
+  .then((info) => {
+    if (!info || !(info.combo > 0)) return;
+    const [inteiro, centavos] = (info.combo / 100).toFixed(2).split('.');
+    const pinta = (chave, valor) => document.querySelectorAll(`[data-combo="${chave}"]`).forEach((el) => { el.textContent = valor; });
+    pinta('de', info.comboDe); pinta('inteiro', inteiro); pinta('centavos', ',' + centavos); pinta('economia', info.comboEconomia);
+    PRODUTOS.combo.preco = info.comboTexto;
+    const card = document.getElementById('produtoCombo');
+    if (card) { card.hidden = false; requestAnimationFrame(() => card.classList.add('visivel')); }
+  })
+  .catch(() => {}); // sem resposta do app: a promoção simplesmente não aparece
 /* Clicar fora da caixa também fecha. */
 dialogo?.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
 
