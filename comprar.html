@@ -204,7 +204,7 @@ function confirmar(q, tentativa){
       var pedido=(q.get("caderno")||"").toUpperCase();
       var alvo=INFO.produtos.filter(function(p){return p.cod===pedido;})[0];
       if(alvo && !alvo.disponivel){
-        render('<div class="res"><h2>Em breve</h2><p>O caderno de '+esc(alvo.nome)+' está na fase final de revisão. Entre no grupo do WhatsApp para ser avisado(a) assim que sair.</p>'+
+        render('<div class="res"><h2>Em breve</h2><p>O caderno de '+esc(alvo.nome)+' está em produção e ainda não está à venda. Entre no grupo do WhatsApp para ser avisado(a) assim que sair.</p>'+
           '<a class="btn" href="'+RESERVA+'" target="_blank" rel="noopener">Entrar no grupo</a><a class="btn sec" href="./">Voltar</a></div>');
         return;
       }
