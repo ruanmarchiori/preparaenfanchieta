@@ -50,6 +50,17 @@ input:focus{border-color:var(--amb);box-shadow:0 0 0 4px rgba(244,183,64,.18)}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 2px}
 .total span{color:var(--sub);font-size:14px}
 .total b{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;color:var(--amb)}
+.promo{position:relative;margin:0 0 14px;padding:14px 15px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,210,63,.16),rgba(34,197,94,.12));border:1.5px dashed rgba(255,210,63,.6)}
+.promo-tag{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0B1F3A;background:var(--amb);border-radius:99px;padding:4px 9px;margin-bottom:8px}
+.promo b{display:block;font-size:16px;line-height:1.35}
+.promo p{margin:4px 0 10px;color:var(--sub);font-size:13.5px;line-height:1.4}
+.promo p s{color:#8FA6C6}.promo p strong{color:var(--amb)}
+.promo button{width:100%;font:800 15px Inter,sans-serif;color:#0B1F3A;background:var(--amb);border:0;border-radius:12px;padding:12px;cursor:pointer}
+.promo.ativa{border-style:solid;border-color:var(--cta)}
+.promo.ativa button{background:transparent;color:var(--cta);border:1.5px solid var(--cta);cursor:default}
+.total .de{display:block;text-align:right;font-size:14px;color:#8FA6C6;text-decoration:line-through;margin-bottom:2px}
+.economia{display:none;margin:6px 0 0;padding:8px 12px;border-radius:10px;background:rgba(34,197,94,.14);color:#7CF0AC;font-weight:700;font-size:14px;text-align:center}
+.economia.on{display:block}
 .mini{font-size:12.5px;color:#8FA6C6;line-height:1.45;margin:4px 0 0}
 .btn,button.go{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
  font:800 17px Inter,sans-serif;color:#06210F;background:var(--cta);border:0;border-radius:14px;padding:17px;
@@ -100,10 +111,37 @@ function render(html){
   app.classList.remove("entra"); void app.offsetWidth; app.classList.add("entra");
   app.innerHTML=html;
 }
-function totalTexto(){
-  var n=Object.keys(escolha).filter(function(k){return escolha[k];}).length;
-  var c=(INFO.preco||0)*n;
-  return "R$ "+(c/100).toFixed(2).replace(".",",");
+function qtd(){return Object.keys(escolha).filter(function(k){return escolha[k];}).length;}
+function reais(c){return "R$ "+(c/100).toFixed(2).replace(".",",");}
+function comboAtivo(){return INFO.combo>0 && qtd()===2;}
+function totalTexto(){ return comboAtivo()?INFO.comboTexto:reais((INFO.preco||0)*qtd()); }
+/* Promoção dos 2 cadernos: só aparece quando os dois estão à venda (a planilha manda o valor). */
+function promoHtml(){
+  if(!INFO.combo) return "";
+  if(comboAtivo()){
+    return '<div class="promo ativa" id="promo"><span class="promo-tag">Promoção aplicada</span>'+
+      '<b>Os 2 cadernos por '+esc(INFO.comboTexto)+'</b><p>Enfermeiro + Técnico de Enfermagem: 400 questões diferentes. Você economiza <strong>'+esc(INFO.comboEconomia)+'</strong>.</p>'+
+      '<button type="button" disabled>✓ Desconto garantido</button></div>';
+  }
+  var falta=INFO.combo-(qtd()===1?INFO.preco:0);
+  return '<div class="promo" id="promo"><span class="promo-tag">Promoção · leve 2</span>'+
+    '<b>Enfermeiro + Técnico por '+esc(INFO.comboTexto)+'</b>'+
+    '<p>De <s>'+esc(INFO.comboDe)+'</s> por <strong>'+esc(INFO.comboTexto)+'</strong>'+
+    (qtd()===1?' · só <strong>+ '+reais(falta)+'</strong> pelo segundo caderno':' · economize <strong>'+esc(INFO.comboEconomia)+'</strong>')+
+    '. São 400 questões diferentes, nenhuma repetida. E Enfermeiro faz prova de manhã e Técnico à tarde: dá para fazer as duas.</p>'+
+    '<button type="button" id="levarDois">Quero os 2 com desconto</button></div>';
+}
+function totalHtml(){
+  return '<div class="total"><span>Total</span><span>'+(comboAtivo()?'<span class="de">'+esc(INFO.comboDe)+'</span>':'')+
+    '<b id="tot">'+totalTexto()+'</b></span></div>'+
+    '<div class="economia'+(comboAtivo()?' on':'')+'">🎉 Você economiza '+esc(INFO.comboEconomia||"")+' na promoção</div>';
+}
+function atualizarResumo(){
+  var pr=document.getElementById("promoBox"); if(pr) pr.innerHTML=promoHtml();
+  var tb=document.getElementById("totBox"); if(tb) tb.innerHTML=totalHtml();
+  [].forEach.call(document.querySelectorAll(".opc"),function(b){b.classList.toggle("on",!!escolha[b.getAttribute("data-c")]);});
+  var ld=document.getElementById("levarDois");
+  if(ld) ld.onclick=function(){INFO.produtos.forEach(function(p){if(p.disponivel)escolha[p.cod]=true;});atualizarResumo();};
 }
 function telaVenda(erro){
   if(!INFO.aberto){
@@ -123,14 +161,14 @@ function telaVenda(erro){
       '<li><span><b>Brinde:</b> cronograma de estudos até a prova</span></li>'+
     '</ul>'+
     '<div class="sep"></div>'+
-    '<label>Escolha o seu caderno</label><div class="opcoes">'+ops+'</div>'+
+    '<label>Escolha o seu caderno</label><div id="promoBox">'+promoHtml()+'</div><div class="opcoes">'+ops+'</div>'+
     '<label for="nome">Nome completo</label>'+
     '<div class="campo"><input id="nome" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria Souza Lima" value="'+esc(v.nome||"")+'"></div>'+
     '<label for="email">E-mail (o PDF chega aqui)</label>'+
     '<div class="campo"><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="seuemail@gmail.com" value="'+esc(v.email||"")+'"></div>'+
     '<label for="fone">WhatsApp</label>'+
     '<div class="campo"><input id="fone" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" value="'+esc(v.fone||"")+'"></div>'+
-    '<div class="total"><span>Total</span><b id="tot">'+totalTexto()+'</b></div>'+
+    '<div id="totBox">'+totalHtml()+'</div>'+
     '<p class="mini">Pix ou cartão de crédito. No cartão parcelado, os juros da operadora são cobrados à parte.</p>'+
     '<button id="btn" type="button" class="go"><span>Ir para o pagamento</span></button>'+
     '<div class="alerta'+(erro?" on":"")+'" role="alert">'+esc(erro||"")+'</div>';
@@ -138,8 +176,9 @@ function telaVenda(erro){
 function ligar(){
   [].forEach.call(document.querySelectorAll(".opc"),function(b){b.onclick=function(){
     if(b.disabled)return; var c=b.getAttribute("data-c"); escolha[c]=!escolha[c];
-    b.classList.toggle("on",!!escolha[c]); document.getElementById("tot").textContent=totalTexto();
+    atualizarResumo();
   };});
+  atualizarResumo();
   var btn=document.getElementById("btn"); if(btn) btn.onclick=enviar;
 }
 function mostrarVenda(erro){ render(telaVenda(erro)); ligar(); }
@@ -201,14 +240,15 @@ function confirmar(q, tentativa){
       render('<div class="res"><div class="spin claro"></div><h2>Confirmando pagamento</h2><p>Só um instante...</p></div>');
       confirmar(q,0);
     } else {
-      var pedido=(q.get("caderno")||"").toUpperCase();
+      var pedidos=(q.get("caderno")||"").toUpperCase().split(",");
+      var pedido=pedidos.length===1?pedidos[0]:"";
       var alvo=INFO.produtos.filter(function(p){return p.cod===pedido;})[0];
       if(alvo && !alvo.disponivel){
         render('<div class="res"><h2>Em breve</h2><p>O caderno de '+esc(alvo.nome)+' está em produção e ainda não está à venda. Entre no grupo do WhatsApp para ser avisado(a) assim que sair.</p>'+
           '<a class="btn" href="'+RESERVA+'" target="_blank" rel="noopener">Entrar no grupo</a><a class="btn sec" href="./">Voltar</a></div>');
         return;
       }
-      INFO.produtos.forEach(function(p){ if(p.disponivel && (p.cod===pedido || INFO.produtos.filter(function(x){return x.disponivel;}).length===1)) escolha[p.cod]=true; });
+      INFO.produtos.forEach(function(p){ if(p.disponivel && (pedidos.indexOf(p.cod)>=0 || INFO.produtos.filter(function(x){return x.disponivel;}).length===1)) escolha[p.cod]=true; });
       mostrarVenda();
     }
   }).catch(function(){
