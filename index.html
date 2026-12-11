@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -222,6 +222,27 @@
           <p class="produto-pagamento" data-texto="formasPagamento">Pagamento único · material em PDF</p>
           <a class="botao botao-grande botao-brilho" data-comprar="tecnico" href="#cadernos">Comprar caderno do Técnico</a>
         </article>
+        <!-- Promoção dos 2 cadernos: fica escondida e aparece sozinha quando os dois estiverem à venda (a planilha manda o preço). -->
+        <article class="produto produto-combo" id="produtoCombo" hidden>
+          <span class="combo-selo">Promoção · leve 2</span>
+          <div class="combo-info">
+            <p class="produto-cargo">Combo</p>
+            <h3>Enfermeiro + Técnico</h3>
+            <p class="combo-argumento">Pelo edital, a prova de <strong>Enfermeiro é de manhã</strong> e a de <strong>Técnico de Enfermagem é à tarde</strong>: dá para disputar os dois cargos.</p>
+            <ul class="produto-itens">
+              <li><span class="check" aria-hidden="true"></span><strong>400 questões diferentes</strong>: nenhuma se repete entre os cadernos</li>
+              <li><span class="check" aria-hidden="true"></span>Específicas dos dois cargos e o dobro de treino nas matérias comuns</li>
+              <li><span class="check" aria-hidden="true"></span>Gabarito comentado em todas as questões</li>
+              <li class="item-brinde"><span class="check" aria-hidden="true"></span><strong>Brinde:</strong> cronograma de estudos</li>
+            </ul>
+          </div>
+          <div class="combo-compra">
+            <p class="combo-de">De <s data-combo="de">R$ 73,98</s></p>
+            <p class="produto-preco"><small>R$</small><span data-combo="inteiro">59</span><small data-combo="centavos">,90</small></p>
+            <p class="combo-economia">Economize <span data-combo="economia">R$ 14,08</span></p>
+            <a class="botao botao-grande botao-brilho" data-comprar="combo" href="#cadernos">Quero os 2 com desconto</a>
+          </div>
+        </article>
       </div>
 
       <!-- Aviso importante: aparece aqui, no FAQ, no rodapé e de novo antes de cada compra. -->
@@ -343,6 +364,6 @@
   </form>
 </dialog>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
